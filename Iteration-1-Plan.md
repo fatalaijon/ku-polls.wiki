@@ -34,7 +34,7 @@ All tasks should be recorded on [Project Board for Iteration 1](https://github.c
 
 ## Evaluation Criteria
 
-1. Application runs, displays list of current poll questions, allows voting on a question, shows voting results for a question.
+1. Application runs, displays list of current poll questions, allows voting on a question, shows vote totals for each answer to a question.
 2. Application passes all unit tests.
 3. All navigation links work correctly.
 4. Application has some CSS styling and text is easy to read.
