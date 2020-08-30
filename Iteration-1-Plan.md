@@ -34,6 +34,7 @@
 
 1. Application runs, displays list of current poll questions, allows voting on a question, shows voting results for a question.
 2. Application passes all unit tests.
-3. Application has some CSS styling and text is easy to read.
-4. Application has at least 2 interesting questions. No dumb questions like "What's up?", "How do you feel?".
-5. All code committed to Github on iteration1 branch and merged into `master`.
+3. All navigation links work correctly.
+4. Application has some CSS styling and text is easy to read.
+5. Application has at least 2 interesting questions. No dumb questions like "What's up?", "How do you feel?".
+6. All code committed to Github on `iteration1` branch and merged into `master`.
