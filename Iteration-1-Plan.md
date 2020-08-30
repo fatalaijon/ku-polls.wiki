@@ -13,7 +13,7 @@
 
 ## Tasks
 
-See [Project Board](https://github.com/fatalaijon/ku-polls/projects/1) for complete list of work items.
+all tasks should be recorded on [Project Board](https://github.com/fatalaijon/ku-polls/projects/1) for Iteration 1.
 
 1. Create a task board on Github for this iteration, and enter tasks.
 2. Create a polls application with `Question` and `Choice` model classes (Tutorial part 2).
