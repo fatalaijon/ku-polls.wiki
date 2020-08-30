@@ -7,4 +7,6 @@
 
 [[Domain Model]]
 
+[[UI Mockup]] including page flow
+
 [[Howto]] collection of solutions to problems in this project.
