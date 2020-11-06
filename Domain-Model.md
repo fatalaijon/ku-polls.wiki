@@ -12,3 +12,92 @@ Looks like we need something like this:
 
 The `id` attribute is automatically created by Django, and assigned when an object is saved.
 It does not need to declared in the models classes.
+
+## User and Votes
+
+In Iteration 3 I added users (django.contrib.auth.models.User objects) and Votes.
+
+A `Vote` is a vote **by** a User **for** a Choice.
+
+So a model for Vote might be
+
+```
+     Vote 
+--------------
+user: User
+choice: Choice
+```
+
+but do we need to store a reference to the Question, too?
+
+Considerations:
+
+1. When an authenticated user visits a poll, we need to get his previous vote (if any).  Having the question as part of `Vote` makes it simple.
+2. Since a choice already has a reference to a Question, we could simply write a property in `Vote` like:
+   ```python
+   @property
+   def question(self):
+       return self.choice.question
+   ```
+   The downside of this is that the property can't be used in a `filter` as part of a Django QuerySet expression.
+3. Adding `question` as an attribute to Vote is redundant (duplicates info aready in Choice) and creates possibility of inconsistency.
+
+The templates for showing results need to know the total votes for each `Choice`.
+In the old domain model, `Choice` has a `votes` (int) attribute.
+
+I simply replaced this with a property and the templates work without any changes!
+
+```python
+class Choice(models.Model):
+
+    @property
+    def votes(self):
+        """Get the number of votes for this choice."""
+        return Votes.objects.filter(.......).count()  # code elided 
+```
+
+### First Design
+
+In the first implementation, I simply added `question` as an attribute in Vote:
+
+```python
+class Vote(models.Model):
+    """A vote by a user for one choice (answer) to a poll Question."""
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, null=True)
+    choice = models.ForeignKey(Choice, on_delete=models.CASCADE)
+    user = models.ForeignKey(
+            django.contrib.auth.models.User,
+            null=False,
+            blank=False,
+            on_delete=models.CASCADE
+            )
+```
+
+and it worked.  Some views need to find a user's previous vote on a poll question.
+So I defined a function:
+
+```python
+def get_vote_for_user(user, poll_question):
+    """Find and return an existing vote for a user on a poll question."""
+    try:
+        votes = Vote.objects.filter(user=user).filter(question=poll_question)
+    except Votes.DoesNotExist:
+        return None
+    if len(votes) == 0:
+        return None
+    if len(votes) > 1:
+        logger = logging.getLogger(__name__)
+        logger.error(f"user {user} has {len(votes)} votes for poll {poll_question.question_text}")
+    return votes[0]
+```
+
+### Second Implementation
+
+Experimenting with the Django shell, I found that we can walk the object graph in a `filter` expression using double-underscore.
+
+This let's me get the question using the `choice` attribute of a vote:
+```python
+    votes = Vote.objects.filter(user=user).filter(choice__question=poll_question)
+```
+
+so the `question` attribute of `Vote` isn't needed.  I deleted it.
