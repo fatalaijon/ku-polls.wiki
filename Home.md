@@ -7,8 +7,10 @@
 * [[Iteration 2 Plan]]
 * [[Iteration 3 Plan]]
 
-[[Domain Model]]
+[[Domain Model]] the classes in the domain model
 
 [[UI Mockup]] including page flow
 
 [[Howto]] collection of solutions to problems in this project.
+
+[[Notebook]] of Django code and things learned.
