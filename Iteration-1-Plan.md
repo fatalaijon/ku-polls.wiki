@@ -13,7 +13,7 @@
 
 ## Tasks
 
-All tasks should be recorded on [Project Board](https://github.com/fatalaijon/ku-polls/projects/1) for Iteration 1.
+All tasks should be recorded on [Project Board for Iteration 1](https://github.com/fatalaijon/ku-polls/projects/1).
 
 1. Create a task board on Github for this iteration, and enter tasks.
 2. Create a polls application with `Question` and `Choice` model classes (Tutorial part 2).
@@ -34,9 +34,13 @@ All tasks should be recorded on [Project Board](https://github.com/fatalaijon/ku
 
 ## Evaluation Criteria
 
-1. Application runs, displays list of current poll questions, allows voting on a question, shows voting results for a question.
+1. Application runs, displays list of current poll questions, allows voting on a question, shows vote totals for each answer to a question.
 2. Application passes all unit tests.
 3. All navigation links work correctly.
 4. Application has some CSS styling and text is easy to read.
 5. Application has at least 2 interesting questions. No dumb questions like "What's up?", "How do you feel?".
 6. All code committed to Github on `iteration1` branch and merged into `master`.
+
+## Retrospective and TA Suggestions
+
+to be added.
