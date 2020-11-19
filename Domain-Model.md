@@ -45,7 +45,9 @@ Considerations:
 The templates for showing results need to know the total votes for each `Choice`.
 In the old domain model, `Choice` has a `votes` (int) attribute.
 
-I simply replaced this with a property and the templates work without any changes!
+I simply replace the `votes` attribute with a `votes` property and the templates work without any changes!
+
+*Important*: We do all the work using a Django query expression -- no need to create any Vote objects from the database, which is slower and could use a lot of memory.
 
 ```python
 class Choice(models.Model):
@@ -58,7 +60,7 @@ class Choice(models.Model):
 
 ### First Design
 
-In the first implementation, I simply added `question` as an attribute in Vote:
+In the first implementation, a `Vote` contains references to a User, Choice, and Question. In Python, this looks like:
 
 ```python
 class Vote(models.Model):
@@ -93,11 +95,18 @@ def get_vote_for_user(user, poll_question):
 
 ### Second Implementation
 
-Experimenting with the Django shell, I found that we can walk the object graph in a `filter` expression using double-underscore.
+Experimenting with the Django shell, I found that we can walk the object graph in a `filter` expression to get the question associated with a Choice.
 
-This let's me get the question using the `choice` attribute of a vote:
+So, to get a user's previous vote on a specified question, we can search for it via the `choice` attribute.   Django filter expressions use double-underscore between an object and attribute of an object.
+
+So, in `get_vote_for_user` we can select Votes based on user *and* question:
 ```python
     votes = Vote.objects.filter(user=user).filter(choice__question=poll_question)
 ```
+(there should be at most one match.)
 
-so the `question` attribute of `Vote` isn't needed.  I deleted it.
+Hence, the `question` attribute of `Vote` isn't needed.  I deleted it.
+
+This yields a domain model like this:
+
+[[images/user-vote-choice.png|domain model for user-vote-choice]]
