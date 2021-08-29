@@ -6,7 +6,7 @@
 
 1. Display a page showing a list of current poll questions.
 2. Each poll question has a publication date (starting date) and is not shown before the starting date.
-3. Each poll question has a link to a page displaying the question and a list of choices. A visitor can select a choice to submit a vote, and his vote is recorded.
+3. Each poll question has a link to a page displaying the question and a list of choices. A visitor can select a choice and press a button to submit a vote. His vote is recorded when he does this.
 4. After voting, a visitor can see the total votes for each choice on a poll question.
 5. Poll questions and choices are saved to a database.
 6. Poll questions are created using the admin interface (no custom interface yet).
@@ -34,13 +34,12 @@ All tasks should be recorded on [Project Board for Iteration 1](https://github.c
 
 ## Evaluation Criteria
 
-1. Application runs, displays list of current poll questions, allows voting on a question, shows vote totals for each answer to a question.
-2. Application passes all unit tests.
-3. All navigation links work correctly.
-4. Application has some CSS styling and text is easy to read.
-5. Application has at least 2 interesting questions. No dumb questions like "What's up?", "How do you feel?".
-6. All code committed to Github on `iteration1` branch and merged into `master`.
+1. Application runs, displays list of current poll questions.
+2. User can select a poll question, see a list of choices, select a choice, and submit his choice.  His selection is added to the "vote" count for the selected choice.
+3. After user submits his choice, application shows vote totals for each answer to a question.
+4. Application passes all unit tests.
+5. All navigation links work correctly.
+6. Application has some CSS styling and text is easy to read.
+7. Application has at least 2 interesting questions. No dumb questions like "What's up?", "How do you feel?".
+8. All code committed to Github on `iteration1` branch and merged into `master`.
 
-## Retrospective and TA Suggestions
-
-to be added.
