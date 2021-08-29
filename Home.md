@@ -7,6 +7,8 @@
 * [[Iteration 2 Plan]]
 * [[Iteration 3 Plan]]
 
+[[Installation]] the application and configure it
+
 [[Domain Model]] the classes in the domain model
 
 [[UI Mockup]] including page flow
