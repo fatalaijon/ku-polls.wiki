@@ -9,7 +9,7 @@
 > of the project and what the intended outcome is.    
 > A Vision answers the questions
 > - what will this application do?
-> - who is affected and how do they benefit?
+> - who is affected and how will they benefit?
 > - why is this project worth doing?
 
 ## Background
