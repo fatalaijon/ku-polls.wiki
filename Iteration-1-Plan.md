@@ -44,3 +44,8 @@ All tasks should be recorded on [Project Board for Iteration 1](https://github.c
 7. Application has at least 2 interesting questions. No dumb questions like "What's up?", "How do you feel?".
 8. All code committed to Github on `iteration1` branch and merged into `master`.
 
+## Retrospective Summary
+
+> Review your work and what you learned about applying a process and/or technology.
+>
+> Summarize what you learned here. This is a reminder to yourself and an aid to other students.
