@@ -13,13 +13,13 @@ Looks like we need something like this:
 The `id` attribute is automatically created by Django, and assigned when an object is saved.
 It does not need to declared in the models classes.
 
-## User and Votes
+## Domain Model for Iteration 3: User and Votes
 
 In Iteration 3 I added users (django.contrib.auth.models.User objects) and Votes.
 
 A `Vote` is a vote **by** a User **for** a Choice.
 
-So a model for Vote might be
+Hence a model for `Vote` might be
 
 ```
      Vote 
@@ -28,26 +28,33 @@ user: User
 choice: Choice
 ```
 
-but do we need to store a reference to the Question, too?
+Does a `Vote` also need a reference to the `Question` that the Vote applies to?
 
-Considerations:
+### Design and Implementation Considerations
 
-1. When an authenticated user visits a poll, we need to get his previous vote (if any).  Having the question as part of `Vote` makes it simple.
-2. Since a choice already has a reference to a Question, we could simply write a property in `Vote` like:
+1. When an authenticated user visits a poll, we need to get his previous vote (if any).  Having the question as part of `Vote` makes this simple.
+2. Since a `Choice` already has a reference to a Question, we can get the Question from the Choice.  For convenience, we can write a property in `Vote` like:
    ```python
    @property
    def question(self):
        return self.choice.question
    ```
    The downside of this is that the property can't be used in a `filter` as part of a Django QuerySet expression.
-3. Adding `question` as an attribute to Vote is redundant (duplicates info aready in Choice) and creates possibility of inconsistency.
+3. Adding `question` as an attribute to Vote is redundant (duplicates info already in Choice) and creates the possibility of inconsistency.
+
+Decision:  I decided to *not* have a `question` attribute in Vote and write a property instead.
+
+### Refactoring `votes` attribute in `Choice`
 
 The templates for showing results need to know the total votes for each `Choice`.
-In the old domain model, `Choice` has a `votes` (int) attribute.
+In the old domain model, `Choice` has a `votes` (int) attribute.  This won't work in the revised domain model.
 
-I simply replace the `votes` attribute with a `votes` property and the templates work without any changes!
+I replaced the `votes` attribute with a `votes` property that counts Vote objects that match a choice.
+The templates work without any modifications!
 
 *Important*: We do all the work using a Django query expression -- no need to create any Vote objects from the database, which is slower and could use a lot of memory.
+
+This is the efficient way to do it:
 
 ```python
 class Choice(models.Model):
@@ -56,6 +63,20 @@ class Choice(models.Model):
     def votes(self):
         """Get the number of votes for this choice."""
         return Votes.objects.filter(.......).count()  # code elided 
+```
+
+This is inefficient. It wastes time and memory creating Vote objects from the database:
+```python
+class Choice(models.Model):
+
+    @property
+    def votes(self):
+        """Get the number of votes for this choice."""
+        # DON'T DO THIS
+        count = 0
+        for vote in Votes.objects.all():
+            if vote.choice == self:  count += 1
+        return count
 ```
 
 ### First Design
