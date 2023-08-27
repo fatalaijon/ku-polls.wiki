@@ -6,6 +6,10 @@ A working web application that displays poll questions, allows a visitor to sele
 
 Questions and choices can be added or changed using the admin interface.
 
+## Milestone
+
+The application displays a list of poll questions where user can click on question text to see a list of available choices for that poll. User can then submit a choice and it is correctly added to the total "votes" for that choice in the poll.  Application displays total "votes" for all choices for a selected poll.
+
 ## Features and Major Work
 
 1. Display a page showing a list of current poll questions.
@@ -15,23 +19,17 @@ Questions and choices can be added or changed using the admin interface.
 5. Poll questions and choices are saved to a database.
 6. Poll questions are created using the admin interface (no custom interface yet).
 
-## Application Design
-
-3. Design the UI and navigation.  We need:
-   - home page (index) displays a list of poll questions with links to each question
-   - question detail page displays poll question and list of choices with a way of selecting a choice
-   - results page displays vote totals for a particular question, with navigation links
-
 ## Tasks
 
-All tasks are recorded on the Project Board for Iteration 1. Most or all tasks should be converted to Issues in the `ku-polls` repo.
+> You should record tasks on your task board (in Project) instead of in the iteration plan to avoid duplication.  Most or all tasks should be converted to Issues in the `ku-polls` repo.
+> Add any additional tasks you think of.
 
-1. Create a task board for this iteration and enter tasks for work to be done.
-2. Create a Django application with an "app" named `polls` (Tutorial part 1).
-2. Create domain classes for `Question` and `Choice`. Create and migrate database (Tutorial part 2).
+1. Create a task board for this iteration and create detailed tasks for work to be done.
+2. Create a Django application and an "app" named `polls` (Tutorial part 1).
+2. Create model classes for `Question` and `Choice`. Create and migrate the database (Tutorial part 2).
 3. Create an admin user (also Tutorial Part 2).
 4. Implement a view for home page (index) showing a list of polls. Start the view for question detail page (Tutorial part 3).
-5. Implement a web form submitting a vote on a poll choice, and back-end to handle form submission and record the vote (Tutorial part 4)
+5. Implement a web form to display poll choices and submit a vote (choice) on a poll, and code to handle the form submission and recording the vote (Tutorial part 4)
 6. Write Unit Tests (Tutorial part 5)
    - test that question is not displayed before starting date (`pub_date`)
    - test that question is displayed after the `pub_date`
@@ -40,6 +38,13 @@ All tasks are recorded on the Project Board for Iteration 1. Most or all tasks s
 7. Add CSS styling (Tutorial part 6)
 8. Add at least 2 interesting questions to the application. Delete the "What's up" question.
 
+
+## Application Design
+
+In a web application, you need to design the pages and navigation between them. In the tutorial you will create:
+- home page (`index` view) displays a list of poll questions with a link to detail view for each poll question
+- poll detail page shows a poll question and list of choices using an HTML form (`detail` view)
+- results page to display vote totals for a particular question and navigation links to other pages (`results` view)
 
 ## Evaluation Criteria
 
