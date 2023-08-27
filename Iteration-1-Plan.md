@@ -2,7 +2,7 @@
 
 ## Goal
 
-A working web application that displays poll questions, allows a visitor to select a poll and choose a response. The application correctly counts number of "votes" for each response to every poll question and displays a summary of them for a selected poll question.
+A working web application that displays poll questions, allows a visitor to select a poll and submit a response (a choice). The application correctly counts number of "votes" for each choice to every poll question and displays a summary of them for a selected poll question.
 
 Questions and choices can be added or changed using the admin interface.
 
