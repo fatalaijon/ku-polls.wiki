@@ -12,7 +12,7 @@
 
 [[Domain Model]] the classes in the domain model
 
-[[UI Mockup]] including page flow
+[[Page Flow and UI]] 
 
 [[Howto]] collection of solutions to problems in this project.
 
