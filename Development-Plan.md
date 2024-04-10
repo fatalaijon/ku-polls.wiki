@@ -55,5 +55,5 @@ A task board with tasks (as issues) are used to record work, track progress, and
 * Django web framework.
 * Github for source code repository, issue tracking, and automatic testing.
 * Github Wiki for project documents.
-* Github Project for backlog, task planning, and task boards iteration work management.
+* Github Project for backlog, task planning, and weekly task board.
 * `vim` for coding.
