@@ -40,7 +40,7 @@ A task board with tasks (as issues) are used to record work, track progress, and
 
 | Iteration | Milestone |
 |:---------:|-----------|
-|     1     | UML class diagram of domain model added to the wiki. }
+|     1     | UML class diagram of domain model added to the wiki. |
 |           | Application displays a list of active poll questions and allows voting on each poll. |
 |           | Application shows total "votes" for each choice in a poll. The results are persistent across restarts. |
 |     2     | Navigation links allow access to any page without using browser "back" button. |
