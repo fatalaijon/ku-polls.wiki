@@ -1,3 +1,7 @@
+Some notes about useful methods for Python Date classes and Django's `django.utils.timezone` class.
+The `Question` class uses dates for a poll's start and end date, are requires comparing different
+kinds of date objects.
+
 ## Python Dates
 
 In this project we need to use date objects in polls and tests,
@@ -90,3 +94,27 @@ d = timezone.now()
 timezone.is_aware(d)
 True
 ```
+
+## `django.models.DateTimeField`
+
+You can compare a DateTimeField value to a `django.utils.timezone` object:
+```python
+class Question(models.Model):
+    pub_date = models.DateTimeField('Poll starting date')
+
+    def is_published(self) -> bool:
+        now = timezone.now()        # django.utils.timezone
+        return pub_date >= now      # can compare field to timezone
+```
+
+Initial value for a DateTimeField.
+
+This is wrong.  All objects will have the same default value.
+```python
+      pub_date = models.DateTimeField('Poll starting date', default=timezone.now())
+```
+
+* Why this is wrong: [StackOverflow post](https://stackoverflow.com/questions/2771676/django-datetime-issues-default-datetime-now)
+* Django [Model Field Reference](https://docs.djangoproject.com/en/4.2/ref/models/fields/) for usage of DateField and DateTimeField
+* For this case there is an easy solution: `pub_date = models.DateTimeField(auto_add_now=True)`
+* For other cases, for the default value use a callable object that will be evaluated when object is created, such as `DateTimeField(default=timezone.now)` without parens on "now".
