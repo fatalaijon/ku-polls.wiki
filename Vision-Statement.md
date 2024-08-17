@@ -44,4 +44,3 @@ A question is not visible to web visiters before the opening date,
 and voting or modifying an existing vote is not allowed after
 the closing date, but the poll/survey question and results can still be viewed
 after the closig date.
-
